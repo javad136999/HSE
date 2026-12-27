@@ -6,7 +6,13 @@ export const CITIES = {
   isfahan: { id: 'isfahan', name: 'اصفهان', site: 'مجتمع پتروشیمی اصفهان', lat: 32.765716, lon: 51.503871 },
   arak: { id: 'arak', name: 'اراک', site: 'مجتمع پتروشیمی شازند', lat: 34.018865, lon: 49.459687 },
   kermanshah: { id: 'kermanshah', name: 'کرمانشاه', site: 'مجتمع پتروشیمی کرمانشاه – هرسین', lat: 34.353765, lon: 47.456243 },
-  khark: { id: 'khark', name: 'خارک', site: 'مجتمع پتروشیمی خارک', lat: 29.214142, lon: 50.318837 }
+  khark: { id: 'khark', name: 'خارک', site: 'مجتمع پتروشیمی خارک', lat: 29.214142, lon: 50.318837 },
+  ilam: { id: 'ilam', name: 'ایلام', site: 'مجتمع پتروشیمی ایلام – چوار', lat: 33.71511, lon: 46.294915 },
+  gachsaran: { id: 'gachsaran', name: 'گچساران', site: 'مجتمع پتروشیمی گچساران', lat: 30.41062, lon: 50.745162 },
+  kangan: { id: 'kangan', name: 'کنگان', site: 'پتروپالایش کنگان', lat: 27.731043, lon: 52.171401 },
+  abadan: { id: 'abadan', name: 'آبادان', site: 'مجتمع پتروشیمی آبادان', lat: 30.35976, lon: 48.26581 },
+  kurdistan: { id: 'kurdistan', name: 'کردستان', site: 'مجتمع پتروشیمی کردستان – سنندج', lat: 35.2230251, lon: 47.029431 },
+  urmia: { id: 'urmia', name: 'ارومیه', site: 'مجتمع پتروشیمی ارومیه', lat: 37.348426, lon: 45.2845275 }
 };
 export const DEFAULT_CITY = 'asaluyeh';
 const SUB = { pm25:'us_aqi_pm2_5', pm10:'us_aqi_pm10', no2:'us_aqi_nitrogen_dioxide', o3:'us_aqi_ozone', so2:'us_aqi_sulphur_dioxide', co:'us_aqi_carbon_monoxide' };
