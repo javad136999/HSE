@@ -12,7 +12,14 @@ export const CITIES = {
   kangan: { id: 'kangan', name: 'کنگان', site: 'پتروپالایش کنگان', lat: 27.731043, lon: 52.171401 },
   abadan: { id: 'abadan', name: 'آبادان', site: 'مجتمع پتروشیمی آبادان', lat: 30.35976, lon: 48.26581 },
   kurdistan: { id: 'kurdistan', name: 'کردستان', site: 'مجتمع پتروشیمی کردستان – سنندج', lat: 35.2230251, lon: 47.029431 },
-  urmia: { id: 'urmia', name: 'ارومیه', site: 'مجتمع پتروشیمی ارومیه', lat: 37.348426, lon: 45.2845275 }
+  urmia: { id: 'urmia', name: 'ارومیه', site: 'مجتمع پتروشیمی ارومیه', lat: 37.348426, lon: 45.2845275 },
+  lordegan: { id: 'lordegan', name: 'لردگان', site: 'پتروشیمی لردگان – فلارد', lat: 31.2348388, lon: 51.2837436 },
+  bidboland: { id: 'bidboland', name: 'بیدبلند خلیج فارس', site: 'پالایشگاه گاز بیدبلند خلیج فارس (موقعیت تقریبی)', lat: 30.730559, lon: 50.102766 },
+  bisotun: { id: 'bisotun', name: 'بیستون', site: 'پتروشیمی بیستون', lat: 34.3408312, lon: 47.2243563 },
+  khorasan: { id: 'khorasan', name: 'خراسان', site: 'مجتمع پتروشیمی خراسان – بجنورد', lat: 37.519808, lon: 57.511322 },
+  lorestan: { id: 'lorestan', name: 'لرستان', site: 'مجتمع پتروشیمی لرستان', lat: 33.481827, lon: 48.2309335 },
+  'masjed-soleyman': { id: 'masjed-soleyman', name: 'مسجدسلیمان', site: 'صنایع پتروشیمی مسجدسلیمان', lat: 32.16897, lon: 49.05277 },
+  hegmataneh: { id: 'hegmataneh', name: 'هگمتانه', site: 'پتروشیمی هگمتانه – همدان', lat: 34.9451838, lon: 48.5713693 }
 };
 export const DEFAULT_CITY = 'asaluyeh';
 const SUB = { pm25:'us_aqi_pm2_5', pm10:'us_aqi_pm10', no2:'us_aqi_nitrogen_dioxide', o3:'us_aqi_ozone', so2:'us_aqi_sulphur_dioxide', co:'us_aqi_carbon_monoxide' };
