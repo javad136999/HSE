@@ -1,19 +1,28 @@
 create table if not exists aqi_readings (
   id bigserial primary key,
   ts timestamptz not null default now(),
+  city_id text not null default 'asaluyeh',
   aqi int, dominant text,
   pm25 numeric, pm10 numeric, o3 numeric, no2 numeric, so2 numeric, co numeric,
   wind_speed numeric, wind_dir numeric, temp numeric
 );
+-- Upgrade existing installations without changing old rows; legacy records stay assigned to Asaluyeh.
+alter table aqi_readings add column if not exists city_id text not null default 'asaluyeh';
 create index if not exists aqi_ts_idx on aqi_readings(ts);
+create index if not exists aqi_readings_city_ts_idx on aqi_readings(city_id, ts);
 alter table aqi_readings enable row level security; -- access only via server (service key)
 
 -- خلاصه‌ی ماهانه (بعد از پاکسازی داده‌های خام، گزارش ماه‌های قبل از اینجا خوانده می‌شود)
 create table if not exists aqi_monthly (
-  month text primary key,
+  city_id text not null default 'asaluyeh',
+  month text not null,
   data jsonb not null,
-  created_at timestamptz default now()
+  created_at timestamptz default now(),
+  primary key (city_id, month)
 );
+alter table aqi_monthly add column if not exists city_id text not null default 'asaluyeh';
+alter table aqi_monthly drop constraint if exists aqi_monthly_pkey;
+alter table aqi_monthly add constraint aqi_monthly_pkey primary key (city_id, month);
 alter table aqi_monthly enable row level security;
 
 -- منابع آتش‌نشانی و امدادی شرکت‌ها (برای نقشه‌ی اتاق فرماندهی)
