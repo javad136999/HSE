@@ -35,3 +35,25 @@ create table if not exists fire_resources (
   unique (company, site, category)
 );
 alter table fire_resources enable row level security;
+
+
+-- Web Push subscriptions and server-only VAPID configuration for alerts while the PWA is closed.
+create table if not exists push_subscriptions (
+  endpoint text primary key,
+  subscription jsonb not null,
+  city_id text not null default 'asaluyeh',
+  alert_active boolean not null default false,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists push_subscriptions_city_idx on push_subscriptions(city_id);
+alter table push_subscriptions enable row level security;
+
+create table if not exists push_config (
+  id smallint primary key check (id = 1),
+  public_key text not null,
+  private_key text not null,
+  subject text not null,
+  updated_at timestamptz not null default now()
+);
+alter table push_config enable row level security;
