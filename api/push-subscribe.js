@@ -1,11 +1,19 @@
 import { CITIES, sb } from './_lib.js';
 
 const ALLOWED_ORIGIN = 'https://hsepetroenv.vercel.app';
+function isAllowedOrigin(origin, headers) {
+  if (!origin) return true;
+  let parsed;
+  try { parsed = new URL(origin); } catch { return false; }
+  if (parsed.origin === ALLOWED_ORIGIN) return true;
+  const host = String(headers.host || headers['x-forwarded-host'] || '').split(',')[0].trim().toLowerCase();
+  return parsed.protocol === 'https:' && Boolean(host) && parsed.host.toLowerCase() === host;
+}
 const parseBody = body => typeof body === 'string' ? JSON.parse(body || '{}') : (body || {});
 
 export default async function handler(req, res) {
   if (!['POST', 'DELETE'].includes(req.method)) return res.status(405).json({ error: 'Method not allowed' });
-  if (req.headers.origin && req.headers.origin !== ALLOWED_ORIGIN) return res.status(403).json({ error: 'Origin not allowed' });
+  if (!isAllowedOrigin(req.headers.origin, req.headers)) return res.status(403).json({ error: 'Origin not allowed' });
 
   let body;
   try { body = parseBody(req.body); } catch { return res.status(400).json({ error: 'Invalid JSON body' }); }
